@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daksh Nandwana — Frontend Developer | React.js &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Daksh Nandwana, a Frontend Developer from Ahmedabad, India, building React.js and Next.js web applications, crypto platforms, algorithmic trading systems and modern digital products."
+    />
+    <meta name="author" content="Daksh Nandwana" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <link rel="canonical" href="https://dakshnandwana.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Daksh Nandwana — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Building digital experiences that work, feel and perform. React.js, Next.js, Node.js and modern web application development."
+    />
+    <meta property="og:site_name" content="Daksh Nandwana" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daksh Nandwana — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Building digital experiences that work, feel and perform. React.js, Next.js, Node.js and modern web application development."
+    />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23242521'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23F5F1EA'%3EDN%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Theme bootstrap — prevents flash of incorrect theme on first paint.
+      (function () {
+        try {
+          var stored = localStorage.getItem("dn-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      This portfolio requires JavaScript. Please enable JavaScript to view the work of Daksh Nandwana.
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

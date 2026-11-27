@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens — warm neutral, editorial palette
+   ------------------------------------------------------------------ */
+:root {
+  --dn-bg: #f5f1ea;
+  --dn-bg-alt: #e8e2d7;
+  --dn-surface: #fbf9f4;
+  --dn-ink: #242521;
+  --dn-muted: #77736b;
+  --dn-line: #d9d2c6;
+  --dn-accent: #c47752;
+  --dn-accent-soft: rgba(196, 119, 82, 0.12);
+  --dn-code: #f5f1ea;
+  --dn-shadow: 20px 30px 60px -30px rgba(36, 37, 33, 0.35);
+  color-scheme: light;
+}
+
+.dark {
+  --dn-bg: #242521;
+  --dn-bg-alt: #30312c;
+  --dn-surface: #2a2b26;
+  --dn-ink: #f1ece2;
+  --dn-muted: #a7a29a;
+  --dn-line: #3c3d36;
+  --dn-accent: #d98c66;
+  --dn-accent-soft: rgba(217, 140, 102, 0.14);
+  --dn-code: #1e1f1b;
+  --dn-shadow: 20px 30px 60px -35px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--dn-bg);
+  --color-bg-alt: var(--dn-bg-alt);
+  --color-surface: var(--dn-surface);
+  --color-ink: var(--dn-ink);
+  --color-muted: var(--dn-muted);
+  --color-line: var(--dn-line);
+  --color-accent: var(--dn-accent);
+  --color-accent-soft: var(--dn-accent-soft);
+
+  --text-hero: clamp(2.6rem, 6.4vw, 5.1rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+
+  --radius-card: 6px;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--dn-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--dn-bg);
+    color: var(--dn-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--dn-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dn-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--dn-bg-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--dn-line);
+    border-radius: 999px;
+    border: 2px solid var(--dn-bg-alt);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--dn-accent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility text-hero {
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
+  font-weight: 700;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dn-muted);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 3.5rem;
+  }
+}
+
+@utility grain {
+  position: relative;
+}
+
+@utility edge-fade {
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes dn-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dn-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dn-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dn-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dn-marquee-track {
+  animation: dn-marquee 40s linear infinite;
+}
+
+.dn-pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid var(--dn-accent);
+  animation: dn-pulse-ring 2.4s ease-out infinite;
+}
+
+/* Paper grain overlay */
+.dn-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .dn-grain::before {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+/* 3D canvas layering */
+.dn-canvas-wrap canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Reveal primitive used before GSAP hydrates */
+.dn-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+html.dn-no-anim .dn-reveal,
+.no-js .dn-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
