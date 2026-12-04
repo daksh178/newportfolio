@@ -226,6 +226,7 @@ export default function ProjectDetails() {
               layout={project.visual?.layout}
               accent={project.visual?.accent}
               image={project.visual?.image}
+              imageSurface={project.visual?.imageSurface}
               ratio={project.visual?.image ? "aspect-[21/10]" : "aspect-[16/9] lg:aspect-[21/9]"}
               label={
                 project.visual?.image

@@ -47,9 +47,9 @@
   --color-accent: var(--dn-accent);
   --color-accent-soft: var(--dn-accent-soft);
 
-  --text-hero: clamp(2.6rem, 6.4vw, 5.1rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.035em;
+  --text-hero: clamp(2.1rem, 4.1vw, 3.6rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.03em;
 
   --radius-card: 6px;
 }

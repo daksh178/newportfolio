@@ -71,20 +71,22 @@ export default function Projects() {
         </Container>
       </section>
 
-      {/* image note */}
-      <section className="pb-12 sm:pb-14">
-        <Container>
-          <ScrollReveal y={22} className="mt-0">
-            <div
-              data-reveal
-              className="flex flex-col gap-3 border border-line bg-bg-alt/50 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6"
-            >
-              <span className="label-mono">A note on images</span>
-              <p className="max-w-3xl text-[0.85rem] leading-relaxed text-muted">{VISUAL_NOTE}</p>
-            </div>
-          </ScrollReveal>
-        </Container>
-      </section>
+      {/* image note (shown only when placeholder concept visuals exist) */}
+      {projects.some((p) => !p.visual?.image) && (
+        <section className="pb-12 sm:pb-14">
+          <Container>
+            <ScrollReveal y={22} className="mt-0">
+              <div
+                data-reveal
+                className="flex flex-col gap-3 border border-line bg-bg-alt/50 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6"
+              >
+                <span className="label-mono">A note on images</span>
+                <p className="max-w-3xl text-[0.85rem] leading-relaxed text-muted">{VISUAL_NOTE}</p>
+              </div>
+            </ScrollReveal>
+          </Container>
+        </section>
+      )}
     </PageTransition>
   );
 }

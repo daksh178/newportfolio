@@ -51,6 +51,7 @@ export default function ProjectGallery({ project }) {
                     layout={shot.layout}
                     accent={project.visual?.accent}
                     image={shot.image}
+                    imageSurface={shot.imageSurface}
                     ratio={shot.image ? "aspect-[21/10]" : "aspect-[16/9]"}
                     label={`${project.title} — ${shot.caption}`}
                   />
@@ -110,6 +111,7 @@ export default function ProjectGallery({ project }) {
                 layout={shots[active].layout}
                 accent={project.visual?.accent}
                 image={shots[active].image}
+                imageSurface={shots[active].imageSurface}
                 ratio={shots[active].image ? "aspect-[21/10]" : "aspect-[16/10]"}
                 label={`${project.title} — ${shots[active].caption}`}
               />

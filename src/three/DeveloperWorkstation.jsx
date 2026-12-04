@@ -6,9 +6,21 @@ import * as THREE from "three";
 const FLOOR_Y = -1.1;
 const DESK_TOP_Y = -0.22;
 
+const THIGH_LEN = 0.34;
+const SHIN_LEN = 0.53;
+const SOLE_OFFSET = 0.076;
+
+const INTRO_WAVE_HOLD = 2.1; // seconds standing & waving on first load
+const INTRO_SIT_DUR = 1.25;  // seconds walking/turning & sitting into chair
+
 const SKIN = "#E0A882";
 const SKIN_SHADOW = "#C98D68";
 const HAIR = "#211F1D";
+
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
 
 /** Draws realistic syntax-highlighted React/TypeScript code onto a monitor canvas. */
 function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
@@ -17,11 +29,9 @@ function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
   canvas.height = 440;
   const ctx = canvas.getContext("2d");
 
-  // Dark IDE backdrop
   ctx.fillStyle = "#181917";
   ctx.fillRect(0, 0, 720, 440);
 
-  // Subtle top tab bar
   ctx.fillStyle = "#222320";
   ctx.fillRect(0, 0, 720, 34);
   ["#D98C66", "#E0B96B", "#7FA88C"].forEach((c, i) => {
@@ -31,14 +41,12 @@ function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
     ctx.fill();
   });
 
-  // Tab label
   ctx.fillStyle = "#2B2C28";
   ctx.fillRect(88, 5, 165, 29);
   ctx.fillStyle = "#E8E2D7";
   ctx.font = "500 12px monospace";
   ctx.fillText(variant === "left" ? "TradingDesk.tsx" : "HeroScene.jsx", 104, 23);
 
-  // Sidebar gutter
   ctx.fillStyle = "#1E1F1C";
   ctx.fillRect(0, 34, 48, 406);
 
@@ -47,16 +55,12 @@ function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
       ? ["#D18AD8", accentHex, "#8AC4D0", "#E8E2D7", "#B8A5E3", "#9CC29B"]
       : ["#8AC4D0", accentHex, "#E8E2D7", "#D18AD8", "#E5C07B", "#9CC29B"];
 
-  // Deterministic code line pattern
   for (let row = 0; row < 20; row += 1) {
     const y = 52 + row * 18.5;
-
-    // Line number
     ctx.fillStyle = "#52504A";
     ctx.font = "11px monospace";
     ctx.fillText(String(row + 1).padStart(2, " "), 14, y + 8);
 
-    // Indentation & syntax tokens
     const indent = ((row * 3 + (variant === "left" ? 1 : 2)) % 4) * 20;
     let x = 66 + indent;
     const tokenCount = 2 + ((row * 7 + (variant === "left" ? 3 : 5)) % 5);
@@ -72,7 +76,6 @@ function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
     ctx.globalAlpha = 1;
   }
 
-  // Subtle right-side minimap
   ctx.fillStyle = "#1E1F1C";
   ctx.fillRect(660, 34, 60, 406);
   for (let m = 0; m < 34; m += 1) {
@@ -82,7 +85,6 @@ function createCodeScreenTexture(variant = "left", accentHex = "#D98C66") {
   }
   ctx.globalAlpha = 1;
 
-  // Subtle screen glow vignette
   const grad = ctx.createLinearGradient(0, 0, 720, 440);
   grad.addColorStop(0, "rgba(217, 140, 102, 0.06)");
   grad.addColorStop(1, "rgba(138, 196, 208, 0.05)");
@@ -109,29 +111,23 @@ function Monitor({ position, rotation, texture, frameColor, trimColor, pulseOffs
 
   return (
     <group position={position} rotation={rotation}>
-      {/* Stand base */}
       <RoundedBox args={[0.56, 0.028, 0.34]} radius={0.012} smoothness={3} position={[0, 0.014, 0]} castShadow receiveShadow>
         <meshStandardMaterial color={frameColor} roughness={0.45} metalness={0.15} />
       </RoundedBox>
-      {/* Stand neck */}
       <RoundedBox args={[0.13, 0.28, 0.07]} radius={0.02} smoothness={3} position={[0, 0.16, -0.07]} castShadow>
         <meshStandardMaterial color={trimColor} roughness={0.45} metalness={0.25} />
       </RoundedBox>
-      {/* Display bezel */}
       <RoundedBox args={[1.48, 0.9, 0.06]} radius={0.028} smoothness={4} position={[0, 0.59, 0]} castShadow receiveShadow>
         <meshStandardMaterial color={frameColor} roughness={0.48} metalness={0.12} />
       </RoundedBox>
-      {/* Inner dark frame */}
       <mesh position={[0, 0.59, 0.031]}>
         <planeGeometry args={[1.4, 0.82]} />
         <meshBasicMaterial color="#141513" />
       </mesh>
-      {/* Code screen */}
       <mesh position={[0, 0.59, 0.033]}>
         <planeGeometry args={[1.36, 0.78]} />
         <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
-      {/* Active typing line highlight */}
       <mesh ref={cursorRef} position={[-0.08, 0.62, 0.035]}>
         <planeGeometry args={[0.92, 0.03]} />
         <meshBasicMaterial color="#D98C66" transparent opacity={0.35} />
@@ -193,7 +189,7 @@ function DeskProps({ palette }) {
         </mesh>
       </group>
 
-      {/* Spare Headphones resting on front-left of desk (like reference image) */}
+      {/* Spare Headphones resting on front-left of desk */}
       <group position={[-1.08, 0.04, 0.34]} rotation={[Math.PI / 2 - 0.12, 0.1, -0.52]}>
         <mesh>
           <torusGeometry args={[0.135, 0.018, 12, 28, Math.PI]} />
@@ -209,7 +205,7 @@ function DeskProps({ palette }) {
         </mesh>
       </group>
 
-      {/* Pen cup with pencils (between monitors) */}
+      {/* Pen cup with pencils */}
       <group position={[-0.12, 0, -0.26]}>
         <mesh position={[0, 0.075, 0]} castShadow>
           <cylinderGeometry args={[0.055, 0.05, 0.15, 20]} />
@@ -241,7 +237,6 @@ function DeskProps({ palette }) {
           <capsuleGeometry args={[0.011, 0.18, 6, 12]} />
           <meshStandardMaterial color={palette.trim} roughness={0.4} metalness={0.25} />
         </mesh>
-        {/* Lamp head */}
         <group position={[0, 0.35, 0.12]} rotation={[0.55, 0, 0]}>
           <mesh castShadow>
             <cylinderGeometry args={[0.032, 0.068, 0.085, 20]} />
@@ -282,7 +277,7 @@ function DeskProps({ palette }) {
 }
 
 /** 5-spoke ergonomic swivel office chair (origin at floor level y = 0). */
-function OfficeChair({ palette }) {
+function OfficeChair({ palette, chairRef }) {
   const spokes = useMemo(() => [0, 1, 2, 3, 4].map((i) => (i * Math.PI * 2) / 5), []);
 
   return (
@@ -299,7 +294,6 @@ function OfficeChair({ palette }) {
               <boxGeometry args={[0.32, 0.036, 0.045]} />
               <meshStandardMaterial color={palette.shell} roughness={0.48} />
             </mesh>
-            {/* Caster wheel */}
             <mesh position={[0.32, -0.004, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
               <cylinderGeometry args={[0.036, 0.036, 0.034, 14]} />
               <meshStandardMaterial color={palette.trim} roughness={0.65} />
@@ -314,59 +308,57 @@ function OfficeChair({ palette }) {
         <meshStandardMaterial color={palette.trim} roughness={0.38} metalness={0.35} />
       </mesh>
 
-      {/* Seat cushion */}
-      <RoundedBox args={[0.58, 0.09, 0.54]} radius={0.04} smoothness={4} position={[0, 0.54, 0]} castShadow receiveShadow>
-        <meshStandardMaterial color={palette.shell} roughness={0.58} />
-      </RoundedBox>
-      {/* Seat accent trim */}
-      <RoundedBox args={[0.52, 0.04, 0.48]} radius={0.02} smoothness={3} position={[0, 0.495, 0]}>
-        <meshStandardMaterial color={palette.trim} roughness={0.6} />
-      </RoundedBox>
+      {/* Swiveling seat + backrest */}
+      <group ref={chairRef}>
+        <RoundedBox args={[0.58, 0.09, 0.54]} radius={0.04} smoothness={4} position={[0, 0.54, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color={palette.shell} roughness={0.58} />
+        </RoundedBox>
+        <RoundedBox args={[0.52, 0.04, 0.48]} radius={0.02} smoothness={3} position={[0, 0.495, 0]}>
+          <meshStandardMaterial color={palette.trim} roughness={0.6} />
+        </RoundedBox>
 
-      {/* Backrest spine connecting seat underside to backrest */}
-      <mesh position={[0, 0.58, 0.24]} rotation={[0.28, 0, 0]} castShadow>
-        <boxGeometry args={[0.09, 0.22, 0.04]} />
-        <meshStandardMaterial color={palette.trim} roughness={0.45} />
-      </mesh>
-      <RoundedBox
-        args={[0.52, 0.72, 0.085]}
-        radius={0.042}
-        smoothness={4}
-        position={[0, 0.94, 0.26]}
-        rotation={[0.08, 0, 0]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={palette.shell} roughness={0.56} />
-      </RoundedBox>
-      {/* Subtle lumbar/headrest cushion accent */}
-      <RoundedBox
-        args={[0.42, 0.56, 0.03]}
-        radius={0.015}
-        smoothness={3}
-        position={[0, 0.95, 0.225]}
-        rotation={[0.08, 0, 0]}
-      >
-        <meshStandardMaterial color={palette.chairPad} roughness={0.68} />
-      </RoundedBox>
+        <mesh position={[0, 0.58, 0.24]} rotation={[0.28, 0, 0]} castShadow>
+          <boxGeometry args={[0.09, 0.22, 0.04]} />
+          <meshStandardMaterial color={palette.trim} roughness={0.45} />
+        </mesh>
+        <RoundedBox
+          args={[0.52, 0.72, 0.085]}
+          radius={0.042}
+          smoothness={4}
+          position={[0, 0.94, 0.26]}
+          rotation={[0.08, 0, 0]}
+          castShadow
+          receiveShadow
+        >
+          <meshStandardMaterial color={palette.shell} roughness={0.56} />
+        </RoundedBox>
+        <RoundedBox
+          args={[0.42, 0.56, 0.03]}
+          radius={0.015}
+          smoothness={3}
+          position={[0, 0.95, 0.225]}
+          rotation={[0.08, 0, 0]}
+        >
+          <meshStandardMaterial color={palette.chairPad} roughness={0.68} />
+        </RoundedBox>
 
-      {/* Left & Right L-shaped armrests */}
-      {[-0.31, 0.31].map((xPos, i) => (
-        <group key={i} position={[xPos, 0.6, 0.02]}>
-          <mesh position={[0, 0.06, 0.06]} castShadow>
-            <boxGeometry args={[0.036, 0.18, 0.045]} />
-            <meshStandardMaterial color={palette.trim} roughness={0.45} />
-          </mesh>
-          <RoundedBox args={[0.07, 0.038, 0.34]} radius={0.016} smoothness={3} position={[0, 0.155, -0.02]} castShadow>
-            <meshStandardMaterial color={palette.shell} roughness={0.5} />
-          </RoundedBox>
-        </group>
-      ))}
+        {[-0.31, 0.31].map((xPos, i) => (
+          <group key={i} position={[xPos, 0.6, 0.02]}>
+            <mesh position={[0, 0.06, 0.06]} castShadow>
+              <boxGeometry args={[0.036, 0.18, 0.045]} />
+              <meshStandardMaterial color={palette.trim} roughness={0.45} />
+            </mesh>
+            <RoundedBox args={[0.07, 0.038, 0.34]} radius={0.016} smoothness={3} position={[0, 0.155, -0.02]} castShadow>
+              <meshStandardMaterial color={palette.shell} roughness={0.5} />
+            </RoundedBox>
+          </group>
+        ))}
+      </group>
     </group>
   );
 }
 
-/** Burst of sparks emitted above the waving hand when the user triggers a greeting. */
+/** Burst of sparks emitted above the waving hand. */
 function WaveSparks({ burstRef, accent }) {
   const sparks = useMemo(
     () => [
@@ -402,7 +394,7 @@ function WaveSparks({ burstRef, accent }) {
   });
 
   return (
-    <group position={[0.42, 1.38, 0.05]}>
+    <group position={[0.45, 0.82, 0.05]}>
       {sparks.map((s, i) => (
         <mesh
           key={i}
@@ -421,9 +413,9 @@ function WaveSparks({ burstRef, accent }) {
 
 /**
  * Full 3D Developer Workstation:
- * - Dual glowing code monitors on an architectural desk with drawers & props
- * - Ergonomic 5-wheel swivel office chair
- * - Seated developer wearing headset + mic, typing on keyboard, who swivels & waves on click!
+ * - On initial load: Daksh stands beside the chair facing the visitor and waves "Hi!",
+ *   then smoothly sits down into the swivel chair and begins coding on dual monitors.
+ * - Clicking Daksh or the greeting button swivels the chair toward the visitor for another wave!
  */
 export default function DeveloperWorkstation({
   dark = false,
@@ -432,7 +424,13 @@ export default function DeveloperWorkstation({
   hiFiveTrigger = 0,
 }) {
   const rootRef = useRef();
-  const chairAndDevRef = useRef();
+  const chairRef = useRef();
+  const devRef = useRef();
+  const bodyHipsRef = useRef();
+  const leftHipRef = useRef();
+  const leftKneeRef = useRef();
+  const rightHipRef = useRef();
+  const rightKneeRef = useRef();
   const torsoRef = useRef();
   const headRef = useRef();
   const leftArmRef = useRef();
@@ -440,6 +438,7 @@ export default function DeveloperWorkstation({
   const rightForearmRef = useRef();
 
   const [hovered, setHovered] = useState(false);
+  const introElapsed = useRef(0);
   const waveProgress = useRef(0);
   const lastTrigger = useRef(hiFiveTrigger);
   const { pointer } = useThree();
@@ -500,28 +499,46 @@ export default function DeveloperWorkstation({
 
   const triggerGreeting = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
-    waveProgress.current = 1;
+    // Skip re-triggering during the initial stand-up intro
+    if (introElapsed.current >= INTRO_WAVE_HOLD + INTRO_SIT_DUR) {
+      waveProgress.current = 1;
+    }
     if (onHighFive) onHighFive();
   };
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
+    introElapsed.current += dt;
 
+    // External trigger from the "Say Hi" pill
     if (hiFiveTrigger !== lastTrigger.current) {
       lastTrigger.current = hiFiveTrigger;
-      waveProgress.current = 1;
+      if (introElapsed.current >= INTRO_WAVE_HOLD + INTRO_SIT_DUR) {
+        waveProgress.current = 1;
+      }
     }
 
     if (waveProgress.current > 0) {
       waveProgress.current = Math.max(0, waveProgress.current - dt * 0.48);
     }
-    const wp = waveProgress.current;
-    // Smooth plateau wave curve (swivels out, waves, swivels back)
-    const waveWeight = wp > 0 ? Math.sin(Math.min(1, (1 - wp) * 1.15) * Math.PI) : 0;
-    const isWaving = waveWeight > 0.12;
 
-    // 1. Whole workstation subtle cursor parallax around the 3/4 showcase angle
+    // Intro choreography:
+    //   0 -> INTRO_WAVE_HOLD: stand beside chair & wave hello
+    //   INTRO_WAVE_HOLD -> +INTRO_SIT_DUR: step back, bend knees, sit down into chair
+    const sitBlend = smoothstep(
+      INTRO_WAVE_HOLD,
+      INTRO_WAVE_HOLD + INTRO_SIT_DUR,
+      introElapsed.current
+    );
+    const introWaving = introElapsed.current < INTRO_WAVE_HOLD + 0.35;
+
+    const wp = waveProgress.current;
+    const clickWaveWeight = wp > 0 ? Math.sin(Math.min(1, (1 - wp) * 1.15) * Math.PI) : 0;
+    const isClickWaving = clickWaveWeight > 0.12;
+    const isWaving = introWaving || isClickWaving;
+
+    // 1. Whole workstation subtle cursor parallax
     if (rootRef.current) {
       const baseRotY = -0.62;
       rootRef.current.rotation.y = THREE.MathUtils.damp(
@@ -538,20 +555,59 @@ export default function DeveloperWorkstation({
       );
     }
 
-    // 2. Chair + developer swivel toward camera when waving "Hi!"
-    if (chairAndDevRef.current) {
-      const targetSwivel = waveWeight * 0.85; // swivels toward right/camera
-      chairAndDevRef.current.rotation.y = THREE.MathUtils.damp(
-        chairAndDevRef.current.rotation.y,
-        targetSwivel,
+    // 2. Chair swivel: angled slightly open during intro, or swivels toward visitor on click
+    const chairTargetRot =
+      sitBlend < 1
+        ? (1 - sitBlend) * -0.7
+        : -clickWaveWeight * 1.35;
+
+    if (chairRef.current) {
+      chairRef.current.rotation.y = THREE.MathUtils.damp(
+        chairRef.current.rotation.y,
+        chairTargetRot,
         6.5,
         dt
       );
     }
 
-    // 3. Torso subtle breathing / lean
+    // 3. Developer placement & orientation (standing beside chair -> seated in chair)
+    if (devRef.current) {
+      const standX = 0.62;
+      const standZ = 0.28;
+      const standRotY = -2.32; // faces visitor (+X, +Z)
+
+      const targetX = (1 - sitBlend) * standX;
+      const targetZ = (1 - sitBlend) * standZ;
+      const targetRotY =
+        sitBlend < 1
+          ? (1 - sitBlend) * standRotY
+          : -clickWaveWeight * 1.35;
+
+      devRef.current.position.set(targetX, 0, targetZ);
+      devRef.current.rotation.y =
+        sitBlend < 1
+          ? targetRotY
+          : THREE.MathUtils.damp(devRef.current.rotation.y, targetRotY, 6.5, dt);
+    }
+
+    // 4. Articulated legs & hip elevation (sneakers remain flush on floor y = 0)
+    const thighAngle = sitBlend * 1.5;
+    const kneeAngle = -thighAngle;
+    const hipY = THIGH_LEN * Math.cos(thighAngle) + SHIN_LEN + SOLE_OFFSET;
+
+    if (bodyHipsRef.current) {
+      bodyHipsRef.current.position.y = hipY;
+    }
+    if (leftHipRef.current && leftKneeRef.current && rightHipRef.current && rightKneeRef.current) {
+      leftHipRef.current.rotation.x = thighAngle;
+      leftKneeRef.current.rotation.x = kneeAngle;
+      rightHipRef.current.rotation.x = thighAngle;
+      rightKneeRef.current.rotation.x = kneeAngle;
+    }
+
+    // 5. Torso lean (upright when standing/waving, slight forward lean when coding)
     if (torsoRef.current) {
-      const targetLean = isWaving ? -0.02 : -0.12;
+      const targetLean = isWaving || sitBlend < 0.85 ? -0.02 : -0.12;
       torsoRef.current.rotation.x = THREE.MathUtils.damp(
         torsoRef.current.rotation.x,
         targetLean + Math.sin(t * 2) * 0.012,
@@ -560,27 +616,39 @@ export default function DeveloperWorkstation({
       );
     }
 
-    // 4. Head glances between dual monitors while coding, or turns to visitor when waving
+    // 6. Head gaze: looks toward visitor when waving, glances between monitors while coding
     if (headRef.current) {
       const codingGlance = Math.sin(t * 0.85) * 0.22;
-      const targetHeadY = isWaving ? 0.35 + pointer.x * 0.18 : codingGlance + pointer.x * 0.08;
+      const targetHeadY = introWaving
+        ? pointer.x * 0.2
+        : isClickWaving
+          ? -0.35 + pointer.x * 0.18
+          : codingGlance + pointer.x * 0.08;
       const targetHeadX = isWaving ? -0.04 - pointer.y * 0.1 : -0.08;
       headRef.current.rotation.y = THREE.MathUtils.damp(headRef.current.rotation.y, targetHeadY, 6, dt);
       headRef.current.rotation.x = THREE.MathUtils.damp(headRef.current.rotation.x, targetHeadX, 6, dt);
     }
 
-    // 5. Left arm typing forward (+rotation.x moves hanging -Y arm toward -Z keyboard)
+    // 7. Left arm: relaxed at side when standing, reaches forward onto keyboard when seated
     if (leftArmRef.current) {
-      const typeTap = Math.sin(t * 14) * 0.04;
+      const targetLeftX =
+        sitBlend < 0.75 ? 0.08 : 0.58 + Math.sin(t * 14) * 0.04 * sitBlend;
+      const targetLeftZ = sitBlend < 0.75 ? -0.14 : -0.06;
       leftArmRef.current.rotation.x = THREE.MathUtils.damp(
         leftArmRef.current.rotation.x,
-        0.58 + typeTap,
-        14,
+        targetLeftX,
+        10,
+        dt
+      );
+      leftArmRef.current.rotation.z = THREE.MathUtils.damp(
+        leftArmRef.current.rotation.z,
+        targetLeftZ,
+        10,
         dt
       );
     }
 
-    // 6. Right arm: types forward on keyboard normally, or lifts up to wave on click!
+    // 8. Right arm: waves happily during intro or click, otherwise types on keyboard
     if (rightArmRef.current && rightForearmRef.current) {
       if (isWaving) {
         rightArmRef.current.rotation.x = THREE.MathUtils.damp(rightArmRef.current.rotation.x, 0.25, 9, dt);
@@ -598,18 +666,18 @@ export default function DeveloperWorkstation({
           dt
         );
       } else {
-        const typeTapR = Math.cos(t * 14) * 0.04;
+        const typeTapR = Math.cos(t * 14) * 0.04 * sitBlend;
         rightArmRef.current.rotation.x = THREE.MathUtils.damp(
           rightArmRef.current.rotation.x,
           0.58 + typeTapR,
-          12,
+          10,
           dt
         );
         rightArmRef.current.rotation.z = THREE.MathUtils.damp(rightArmRef.current.rotation.z, 0.04, 10, dt);
         rightForearmRef.current.rotation.x = THREE.MathUtils.damp(
           rightForearmRef.current.rotation.x,
           0.9 + typeTapR * 0.8,
-          12,
+          10,
           dt
         );
         rightForearmRef.current.rotation.z = THREE.MathUtils.damp(
@@ -640,7 +708,6 @@ export default function DeveloperWorkstation({
     >
       {/* ==================== DESK STRUCTURE ==================== */}
       <group>
-        {/* Tabletop */}
         <RoundedBox
           args={[3.4, 0.08, 1.5]}
           radius={0.02}
@@ -657,7 +724,6 @@ export default function DeveloperWorkstation({
           <RoundedBox args={[0.62, 0.76, 1.38]} radius={0.018} smoothness={3} castShadow receiveShadow>
             <meshStandardMaterial color={palette.deskAlt} roughness={0.58} />
           </RoundedBox>
-          {/* 3 Drawer faces + handles on +Z front */}
           {[0.22, 0, -0.22].map((yOff, idx) => (
             <group key={idx} position={[0, yOff, 0.695]}>
               <RoundedBox args={[0.52, 0.18, 0.02]} radius={0.008} smoothness={2} castShadow>
@@ -669,7 +735,6 @@ export default function DeveloperWorkstation({
               </mesh>
             </group>
           ))}
-          {/* Plinth feet */}
           <mesh position={[0, -0.39, 0]}>
             <boxGeometry args={[0.56, 0.03, 1.3]} />
             <meshStandardMaterial color={palette.trim} roughness={0.6} />
@@ -722,198 +787,208 @@ export default function DeveloperWorkstation({
       {/* ==================== DESK PROPS ==================== */}
       <DeskProps palette={palette} />
 
-      {/* ==================== SWIVEL CHAIR & SEATED DEVELOPER ==================== */}
-      <group ref={chairAndDevRef} position={[0.04, FLOOR_Y, 0.76]}>
-        <OfficeChair palette={palette} />
+      {/* ==================== SWIVEL CHAIR & DEVELOPER ==================== */}
+      <group position={[0.04, FLOOR_Y, 0.76]}>
+        <OfficeChair palette={palette} chairRef={chairRef} />
 
-        {/* Seated Developer (facing -Z toward monitors) */}
-        <group>
-          {/* Hips seated squarely on seat cushion (seat top = 0.585) */}
-          <RoundedBox
-            args={[0.42, 0.16, 0.3]}
-            radius={0.06}
-            smoothness={4}
-            position={[0, 0.64, 0.04]}
-            castShadow
-          >
-            <meshStandardMaterial color={palette.pants} roughness={0.78} />
-          </RoundedBox>
-
-          {/* Left & Right Seated Legs + Sneakers */}
-          {[-0.135, 0.135].map((xLeg, idx) => (
-            <group key={idx} position={[xLeg, 0, 0]}>
-              {/* Thigh extending forward (-Z) */}
-              <mesh position={[0, 0.62, -0.17]} rotation={[Math.PI / 2 + 0.05, 0, 0]} castShadow>
-                <capsuleGeometry args={[0.095, 0.3, 10, 18]} />
-                <meshStandardMaterial color={palette.pants} roughness={0.78} />
-              </mesh>
-              {/* Lower leg descending to floor */}
-              <mesh position={[0, 0.33, -0.36]} rotation={[-0.04, 0, 0]} castShadow>
-                <capsuleGeometry args={[0.085, 0.4, 10, 18]} />
-                <meshStandardMaterial color={palette.pants} roughness={0.78} />
-              </mesh>
-              {/* Sneaker resting flat on floor y = 0 */}
-              <group position={[0, 0.055, -0.41]}>
-                <RoundedBox args={[0.16, 0.09, 0.28]} radius={0.036} smoothness={3} castShadow>
-                  <meshStandardMaterial color={palette.hoodie} roughness={0.55} />
-                </RoundedBox>
-                <RoundedBox args={[0.17, 0.04, 0.29]} radius={0.015} smoothness={2} position={[0, -0.036, 0]} castShadow>
-                  <meshStandardMaterial color={palette.cream} roughness={0.65} />
-                </RoundedBox>
-              </group>
-            </group>
-          ))}
-
-          {/* Torso + Arms + Head */}
-          <group ref={torsoRef} position={[0, 0.71, 0.04]}>
-            {/* Upper torso / hoodie */}
+        {/* Developer character (stands beside chair on initial load, then sits & codes) */}
+        <group ref={devRef} position={[0.62, 0, 0.28]} rotation={[0, -2.32, 0]}>
+          <group ref={bodyHipsRef} position={[0, THIGH_LEN + SHIN_LEN + SOLE_OFFSET, 0.04]}>
+            {/* Hips */}
             <RoundedBox
-              args={[0.48, 0.56, 0.28]}
-              radius={0.11}
+              args={[0.42, 0.16, 0.3]}
+              radius={0.06}
               smoothness={4}
-              position={[0, 0.29, 0]}
+              position={[0, 0, 0]}
               castShadow
-              receiveShadow
             >
-              <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+              <meshStandardMaterial color={palette.pants} roughness={0.78} />
             </RoundedBox>
-            {/* Collar / hoodie neckline */}
-            <mesh position={[0, 0.56, 0.01]} rotation={[Math.PI / 2 + 0.12, 0, 0]} castShadow>
-              <torusGeometry args={[0.11, 0.032, 12, 24]} />
-              <meshStandardMaterial color={palette.hoodieDark} roughness={0.68} />
-            </mesh>
 
-            {/* Left Arm -> Keyboard (elbows cleanly above tabletop) */}
-            <group ref={leftArmRef} position={[-0.27, 0.48, -0.02]} rotation={[0.58, 0, -0.06]}>
-              <mesh castShadow>
-                <sphereGeometry args={[0.082, 14, 14]} />
-                <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+            {/* Left articulated leg */}
+            <group ref={leftHipRef} position={[-0.135, 0, 0]}>
+              <mesh position={[0, -THIGH_LEN / 2, 0]} castShadow>
+                <capsuleGeometry args={[0.095, THIGH_LEN - 0.14, 10, 18]} />
+                <meshStandardMaterial color={palette.pants} roughness={0.78} />
               </mesh>
-              <mesh position={[0, -0.115, 0]} castShadow>
-                <capsuleGeometry args={[0.068, 0.16, 8, 14]} />
-                <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
-              </mesh>
-              <group position={[0, -0.23, 0]} rotation={[0.9, 0, -0.12]}>
-                <mesh position={[0, -0.145, 0]} castShadow>
-                  <capsuleGeometry args={[0.058, 0.22, 8, 14]} />
-                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+              <group ref={leftKneeRef} position={[0, -THIGH_LEN, 0]}>
+                <mesh position={[0, -SHIN_LEN / 2, 0]} castShadow>
+                  <capsuleGeometry args={[0.085, SHIN_LEN - 0.14, 10, 18]} />
+                  <meshStandardMaterial color={palette.pants} roughness={0.78} />
                 </mesh>
-                {/* Hand over left side of keyboard */}
-                <RoundedBox args={[0.08, 0.04, 0.1]} radius={0.018} smoothness={3} position={[0.01, -0.29, -0.01]} castShadow>
-                  <meshStandardMaterial color={SKIN} roughness={0.58} />
-                </RoundedBox>
-              </group>
-            </group>
-
-            {/* Right Arm -> Keyboard (or lifts up to wave on click!) */}
-            <group ref={rightArmRef} position={[0.27, 0.48, -0.02]} rotation={[0.58, 0, 0.04]}>
-              <mesh castShadow>
-                <sphereGeometry args={[0.082, 14, 14]} />
-                <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
-              </mesh>
-              <mesh position={[0, -0.115, 0]} castShadow>
-                <capsuleGeometry args={[0.068, 0.16, 8, 14]} />
-                <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
-              </mesh>
-              <group ref={rightForearmRef} position={[0, -0.23, 0]} rotation={[0.9, 0, 0.1]}>
-                <mesh position={[0, -0.145, 0]} castShadow>
-                  <capsuleGeometry args={[0.058, 0.22, 8, 14]} />
-                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
-                </mesh>
-                {/* Sculpted hand */}
-                <group position={[-0.01, -0.29, -0.01]}>
-                  <RoundedBox args={[0.088, 0.042, 0.1]} radius={0.018} smoothness={3} castShadow>
-                    <meshStandardMaterial color={SKIN} roughness={0.58} />
+                {/* Sneaker resting at y = -SHIN_LEN - SOLE_OFFSET */}
+                <group position={[0, -SHIN_LEN - 0.02, -0.05]}>
+                  <RoundedBox args={[0.16, 0.09, 0.28]} radius={0.036} smoothness={3} castShadow>
+                    <meshStandardMaterial color={palette.hoodie} roughness={0.55} />
                   </RoundedBox>
-                  <mesh position={[-0.045, 0, -0.02]} rotation={[0.2, 0.5, 0]}>
-                    <capsuleGeometry args={[0.014, 0.04, 6, 8]} />
-                    <meshStandardMaterial color={SKIN} roughness={0.58} />
-                  </mesh>
+                  <RoundedBox args={[0.17, 0.04, 0.29]} radius={0.015} smoothness={2} position={[0, -0.036, 0]} castShadow>
+                    <meshStandardMaterial color={palette.cream} roughness={0.65} />
+                  </RoundedBox>
                 </group>
               </group>
             </group>
 
-            {/* Head & Developer Headset (facing -Z toward monitors) */}
-            <group ref={headRef} position={[0, 0.64, -0.02]}>
-              {/* Neck */}
-              <mesh position={[0, 0.02, 0]}>
-                <cylinderGeometry args={[0.075, 0.085, 0.12, 16]} />
-                <meshStandardMaterial color={SKIN_SHADOW} roughness={0.62} />
+            {/* Right articulated leg */}
+            <group ref={rightHipRef} position={[0.135, 0, 0]}>
+              <mesh position={[0, -THIGH_LEN / 2, 0]} castShadow>
+                <capsuleGeometry args={[0.095, THIGH_LEN - 0.14, 10, 18]} />
+                <meshStandardMaterial color={palette.pants} roughness={0.78} />
               </mesh>
-              {/* Head */}
-              <mesh position={[0, 0.25, 0]} scale={[0.98, 1.08, 1.0]} castShadow receiveShadow>
-                <sphereGeometry args={[0.23, 28, 28]} />
-                <meshStandardMaterial color={SKIN} roughness={0.58} />
-              </mesh>
-              {/* Hair crown & volume */}
-              <mesh position={[0, 0.31, 0.02]} scale={[1.04, 0.9, 1.04]} castShadow>
-                <sphereGeometry args={[0.228, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
-                <meshStandardMaterial color={HAIR} roughness={0.82} />
-              </mesh>
-              <mesh position={[0, 0.23, 0.08]} scale={[0.98, 0.9, 0.82]}>
-                <sphereGeometry args={[0.21, 20, 20]} />
-                <meshStandardMaterial color={HAIR} roughness={0.82} />
-              </mesh>
-
-              {/* Face features (on -Z front of head) */}
-              <mesh position={[-0.075, 0.25, -0.205]}>
-                <sphereGeometry args={[0.022, 12, 12]} />
-                <meshStandardMaterial color="#1B1917" roughness={0.2} />
-              </mesh>
-              <mesh position={[0.075, 0.25, -0.205]}>
-                <sphereGeometry args={[0.022, 12, 12]} />
-                <meshStandardMaterial color="#1B1917" roughness={0.2} />
-              </mesh>
-              <mesh position={[0, 0.21, -0.225]}>
-                <sphereGeometry args={[0.022, 12, 12]} />
-                <meshStandardMaterial color={SKIN_SHADOW} roughness={0.6} />
-              </mesh>
-              <mesh position={[0, 0.165, -0.205]} rotation={[-0.2, 0, Math.PI]}>
-                <torusGeometry args={[0.04, 0.008, 8, 18, Math.PI]} />
-                <meshStandardMaterial color="#8F4938" roughness={0.55} />
-              </mesh>
-
-              {/* Sleek Developer Headset with Boom Mic */}
-              <group position={[0, 0.25, 0]}>
-                {/* Headband over top */}
-                <mesh position={[0, 0.04, 0]}>
-                  <torusGeometry args={[0.245, 0.018, 12, 30, Math.PI]} />
-                  <meshStandardMaterial color={palette.shell} roughness={0.42} />
+              <group ref={rightKneeRef} position={[0, -THIGH_LEN, 0]}>
+                <mesh position={[0, -SHIN_LEN / 2, 0]} castShadow>
+                  <capsuleGeometry args={[0.085, SHIN_LEN - 0.14, 10, 18]} />
+                  <meshStandardMaterial color={palette.pants} roughness={0.78} />
                 </mesh>
-                {/* Left Earcup */}
-                <mesh position={[-0.245, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-                  <cylinderGeometry args={[0.068, 0.068, 0.046, 20]} />
-                  <meshStandardMaterial color={palette.shell} roughness={0.45} />
-                </mesh>
-                <mesh position={[-0.268, -0.01, 0]} rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[0.04, 0.04, 0.012, 16]} />
-                  <meshStandardMaterial color={palette.accent} roughness={0.4} />
-                </mesh>
-                {/* Right Earcup */}
-                <mesh position={[0.245, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-                  <cylinderGeometry args={[0.068, 0.068, 0.046, 20]} />
-                  <meshStandardMaterial color={palette.shell} roughness={0.45} />
-                </mesh>
-                <mesh position={[0.268, -0.01, 0]} rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[0.04, 0.04, 0.012, 16]} />
-                  <meshStandardMaterial color={palette.accent} roughness={0.4} />
-                </mesh>
-                {/* Boom Mic extending toward mouth (-Z) */}
-                <mesh position={[0.23, -0.06, -0.1]} rotation={[Math.PI / 2 - 0.35, 0, -0.35]}>
-                  <capsuleGeometry args={[0.008, 0.16, 6, 10]} />
-                  <meshStandardMaterial color={palette.trim} roughness={0.45} />
-                </mesh>
-                <mesh position={[0.17, -0.095, -0.18]}>
-                  <sphereGeometry args={[0.016, 10, 10]} />
-                  <meshStandardMaterial color={palette.trim} roughness={0.5} />
-                </mesh>
+                <group position={[0, -SHIN_LEN - 0.02, -0.05]}>
+                  <RoundedBox args={[0.16, 0.09, 0.28]} radius={0.036} smoothness={3} castShadow>
+                    <meshStandardMaterial color={palette.hoodie} roughness={0.55} />
+                  </RoundedBox>
+                  <RoundedBox args={[0.17, 0.04, 0.29]} radius={0.015} smoothness={2} position={[0, -0.036, 0]} castShadow>
+                    <meshStandardMaterial color={palette.cream} roughness={0.65} />
+                  </RoundedBox>
+                </group>
               </group>
+            </group>
+
+            {/* Torso + Arms + Head */}
+            <group ref={torsoRef} position={[0, 0.07, 0]}>
+              <RoundedBox
+                args={[0.48, 0.56, 0.28]}
+                radius={0.11}
+                smoothness={4}
+                position={[0, 0.29, 0]}
+                castShadow
+                receiveShadow
+              >
+                <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+              </RoundedBox>
+              <mesh position={[0, 0.56, 0.01]} rotation={[Math.PI / 2 + 0.12, 0, 0]} castShadow>
+                <torusGeometry args={[0.11, 0.032, 12, 24]} />
+                <meshStandardMaterial color={palette.hoodieDark} roughness={0.68} />
+              </mesh>
+
+              {/* Left Arm */}
+              <group ref={leftArmRef} position={[-0.27, 0.48, -0.02]} rotation={[0.08, 0, -0.14]}>
+                <mesh castShadow>
+                  <sphereGeometry args={[0.082, 14, 14]} />
+                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                </mesh>
+                <mesh position={[0, -0.115, 0]} castShadow>
+                  <capsuleGeometry args={[0.068, 0.16, 8, 14]} />
+                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                </mesh>
+                <group position={[0, -0.23, 0]} rotation={[0.9, 0, -0.12]}>
+                  <mesh position={[0, -0.145, 0]} castShadow>
+                    <capsuleGeometry args={[0.058, 0.22, 8, 14]} />
+                    <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                  </mesh>
+                  <RoundedBox args={[0.08, 0.04, 0.1]} radius={0.018} smoothness={3} position={[0.01, -0.29, -0.01]} castShadow>
+                    <meshStandardMaterial color={SKIN} roughness={0.58} />
+                  </RoundedBox>
+                </group>
+              </group>
+
+              {/* Right Arm (waving on intro / click, typing when seated) */}
+              <group ref={rightArmRef} position={[0.27, 0.48, -0.02]} rotation={[0.25, 0, 2.25]}>
+                <mesh castShadow>
+                  <sphereGeometry args={[0.082, 14, 14]} />
+                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                </mesh>
+                <mesh position={[0, -0.115, 0]} castShadow>
+                  <capsuleGeometry args={[0.068, 0.16, 8, 14]} />
+                  <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                </mesh>
+                <group ref={rightForearmRef} position={[0, -0.23, 0]} rotation={[0.18, 0, 0.35]}>
+                  <mesh position={[0, -0.145, 0]} castShadow>
+                    <capsuleGeometry args={[0.058, 0.22, 8, 14]} />
+                    <meshStandardMaterial color={palette.hoodie} roughness={0.65} />
+                  </mesh>
+                  <group position={[-0.01, -0.29, -0.01]}>
+                    <RoundedBox args={[0.088, 0.042, 0.1]} radius={0.018} smoothness={3} castShadow>
+                      <meshStandardMaterial color={SKIN} roughness={0.58} />
+                    </RoundedBox>
+                    <mesh position={[-0.045, 0, -0.02]} rotation={[0.2, 0.5, 0]}>
+                      <capsuleGeometry args={[0.014, 0.04, 6, 8]} />
+                      <meshStandardMaterial color={SKIN} roughness={0.58} />
+                    </mesh>
+                  </group>
+                </group>
+              </group>
+
+              {/* Head & Developer Headset (facing -Z) */}
+              <group ref={headRef} position={[0, 0.64, -0.02]}>
+                <mesh position={[0, 0.02, 0]}>
+                  <cylinderGeometry args={[0.075, 0.085, 0.12, 16]} />
+                  <meshStandardMaterial color={SKIN_SHADOW} roughness={0.62} />
+                </mesh>
+                <mesh position={[0, 0.25, 0]} scale={[0.98, 1.08, 1.0]} castShadow receiveShadow>
+                  <sphereGeometry args={[0.23, 28, 28]} />
+                  <meshStandardMaterial color={SKIN} roughness={0.58} />
+                </mesh>
+                <mesh position={[0, 0.31, 0.02]} scale={[1.04, 0.9, 1.04]} castShadow>
+                  <sphereGeometry args={[0.228, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+                  <meshStandardMaterial color={HAIR} roughness={0.82} />
+                </mesh>
+                <mesh position={[0, 0.23, 0.08]} scale={[0.98, 0.9, 0.82]}>
+                  <sphereGeometry args={[0.21, 20, 20]} />
+                  <meshStandardMaterial color={HAIR} roughness={0.82} />
+                </mesh>
+
+                <mesh position={[-0.075, 0.25, -0.205]}>
+                  <sphereGeometry args={[0.022, 12, 12]} />
+                  <meshStandardMaterial color="#1B1917" roughness={0.2} />
+                </mesh>
+                <mesh position={[0.075, 0.25, -0.205]}>
+                  <sphereGeometry args={[0.022, 12, 12]} />
+                  <meshStandardMaterial color="#1B1917" roughness={0.2} />
+                </mesh>
+                <mesh position={[0, 0.21, -0.225]}>
+                  <sphereGeometry args={[0.022, 12, 12]} />
+                  <meshStandardMaterial color={SKIN_SHADOW} roughness={0.6} />
+                </mesh>
+                <mesh position={[0, 0.165, -0.205]} rotation={[-0.2, 0, Math.PI]}>
+                  <torusGeometry args={[0.04, 0.008, 8, 18, Math.PI]} />
+                  <meshStandardMaterial color="#8F4938" roughness={0.55} />
+                </mesh>
+
+                {/* Headset with Boom Mic */}
+                <group position={[0, 0.25, 0]}>
+                  <mesh position={[0, 0.04, 0]}>
+                    <torusGeometry args={[0.245, 0.018, 12, 30, Math.PI]} />
+                    <meshStandardMaterial color={palette.shell} roughness={0.42} />
+                  </mesh>
+                  <mesh position={[-0.245, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+                    <cylinderGeometry args={[0.068, 0.068, 0.046, 20]} />
+                    <meshStandardMaterial color={palette.shell} roughness={0.45} />
+                  </mesh>
+                  <mesh position={[-0.268, -0.01, 0]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.04, 0.04, 0.012, 16]} />
+                    <meshStandardMaterial color={palette.accent} roughness={0.4} />
+                  </mesh>
+                  <mesh position={[0.245, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+                    <cylinderGeometry args={[0.068, 0.068, 0.046, 20]} />
+                    <meshStandardMaterial color={palette.shell} roughness={0.45} />
+                  </mesh>
+                  <mesh position={[0.268, -0.01, 0]} rotation={[0, 0, Math.PI / 2]}>
+                    <cylinderGeometry args={[0.04, 0.04, 0.012, 16]} />
+                    <meshStandardMaterial color={palette.accent} roughness={0.4} />
+                  </mesh>
+                  <mesh position={[0.23, -0.06, -0.1]} rotation={[Math.PI / 2 - 0.35, 0, -0.35]}>
+                    <capsuleGeometry args={[0.008, 0.16, 6, 10]} />
+                    <meshStandardMaterial color={palette.trim} roughness={0.45} />
+                  </mesh>
+                  <mesh position={[0.17, -0.095, -0.18]}>
+                    <sphereGeometry args={[0.016, 10, 10]} />
+                    <meshStandardMaterial color={palette.trim} roughness={0.5} />
+                  </mesh>
+                </group>
+              </group>
+
+              {/* Celebratory sparks when waving */}
+              <WaveSparks burstRef={waveProgress} accent={palette.accent} />
             </group>
           </group>
         </group>
-
-        {/* Celebratory sparks when waving */}
-        <WaveSparks burstRef={waveProgress} accent={palette.accent} />
       </group>
 
       {/* Subtle hover indicator ring under chair */}

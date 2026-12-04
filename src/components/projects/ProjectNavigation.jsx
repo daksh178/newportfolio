@@ -7,8 +7,10 @@ import ProjectVisual from "../common/ProjectVisual.jsx";
 export default function ProjectNavigation({ project }) {
   if (!project) return null;
 
+  const hasImage = Boolean(project.visual?.image);
+
   return (
-    <div className="border-t border-line py-14 sm:py-16">
+    <div>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <Link
           to="/projects"
@@ -38,12 +40,19 @@ export default function ProjectNavigation({ project }) {
           className="grid overflow-hidden border border-line bg-surface transition-colors duration-500 group-hover:border-accent/60 lg:grid-cols-[0.42fr_0.58fr]"
         >
           <div className="relative overflow-hidden border-b border-line lg:border-b-0 lg:border-r">
-            <div className="transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+            <div className="h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
               <ProjectVisual
                 layout={project.visual?.layout}
                 accent={project.visual?.accent}
-                ratio="aspect-[16/10] lg:aspect-auto lg:h-full"
-                label={`${project.title} — abstract interface study`}
+                image={project.visual?.image}
+                imageSurface={project.visual?.imageSurface}
+                className="rounded-none border-0"
+                ratio="aspect-[19/10] lg:aspect-auto lg:h-full"
+                label={
+                  hasImage
+                    ? `${project.title} — live platform screenshot`
+                    : `${project.title} — abstract interface study`
+                }
               />
             </div>
           </div>

@@ -492,6 +492,7 @@ function ProjectVisualBase({
   accent = "terracotta",
   chrome = true,
   image,
+  imageSurface = "dark",
   label,
   className,
   ratio = "aspect-[16/10]",
@@ -504,7 +505,8 @@ function ProjectVisualBase({
     return (
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-[6px] border border-line bg-[#0B0C14]",
+          "relative w-full overflow-hidden rounded-[6px] border border-line",
+          imageSurface === "light" ? "bg-[#F7F8FA]" : "bg-[#0B0C14]",
           ratio,
           className
         )}

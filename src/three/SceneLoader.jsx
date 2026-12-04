@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Hand, Sparkles } from "lucide-react";
+import { Hand } from "lucide-react";
 import { useIsMobile, usePrefersReducedMotion } from "../hooks/useEnvironment.js";
 import { useTheme } from "../hooks/useTheme.js";
 import { supportsWebGL } from "../utils/animations.js";
@@ -127,6 +127,12 @@ export default function SceneLoader({ className }) {
 
   const handleReady = useCallback(() => {
     setReady(true);
+    // Match the initial standing wave greeting on first load
+    setHiFiveActive(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setHiFiveActive(false);
+    }, 2400);
   }, []);
 
   const enabled = webgl && !reduced;
@@ -175,16 +181,6 @@ export default function SceneLoader({ className }) {
             {hiFiveActive ? "Hi everyone!" : "Say Hi · Click Daksh"}
           </span>
         </button>
-      )}
-
-      {/* Subtle interaction hint aligned cleanly away from Focus chip */}
-      {enabled && ready && (
-        <div className="pointer-events-none absolute bottom-2 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-bg/80 px-3 py-1 backdrop-blur-sm lg:flex xl:left-2 xl:translate-x-0">
-          <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-            Move cursor to orbit · Click to say hi
-          </span>
-        </div>
       )}
     </div>
   );

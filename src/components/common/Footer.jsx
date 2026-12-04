@@ -3,6 +3,7 @@ import { ArrowUp, Linkedin, Mail, MapPin } from "lucide-react";
 import { footerNavigation } from "../../data/navigation.js";
 import { SITE, SOCIALS } from "../../utils/constants.js";
 import { scrollToTop } from "../../hooks/useLenis.js";
+import BrandLogo from "./BrandLogo.jsx";
 
 const socialLinks = [
   { label: "LinkedIn", href: SOCIALS.linkedin, icon: Linkedin },
@@ -16,12 +17,15 @@ export default function Footer() {
     <footer className="border-t border-line bg-bg-alt/60">
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8 lg:py-16">
         <div>
-          <Link to="/" className="inline-flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-ink text-bg font-display text-[0.8rem] font-bold">
-              {SITE.initials}
-            </span>
-            <span className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
-              {SITE.name}
+          <Link to="/" className="group inline-flex items-center gap-3">
+            <BrandLogo />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
+                {SITE.name}
+              </span>
+              <span className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+                Frontend Developer
+              </span>
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-[0.9rem] leading-relaxed text-muted">

@@ -12,6 +12,7 @@ export default function TextReveal({
   stagger = 0.06,
   accentWords = [],
   accentClass = "text-accent",
+  ...rest
 }) {
   const ref = useRef(null);
 
@@ -67,7 +68,7 @@ export default function TextReveal({
         ));
 
   return (
-    <Tag ref={ref} className={cn("text-balance", className)}>
+    <Tag ref={ref} className={cn("text-balance", className)} {...rest}>
       {content}
     </Tag>
   );

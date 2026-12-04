@@ -37,7 +37,16 @@ export default function ProjectCard({ project, index = 0, featured = false }) {
                 layout={project.visual?.layout}
                 accent={project.visual?.accent}
                 image={project.visual?.image}
-                ratio={featured ? (hasImage ? "aspect-[21/10]" : "aspect-[16/9]") : "aspect-[16/10]"}
+                imageSurface={project.visual?.imageSurface}
+                ratio={
+                  featured
+                    ? hasImage
+                      ? "aspect-[21/10]"
+                      : "aspect-[16/9]"
+                    : hasImage
+                      ? "aspect-[19/10]"
+                      : "aspect-[16/10]"
+                }
                 label={
                   hasImage
                     ? `${project.title} — product screenshot`

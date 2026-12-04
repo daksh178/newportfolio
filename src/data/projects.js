@@ -258,81 +258,35 @@ export const projects = [
     links: [{ label: "boma-living.com", url: "https://boma-living.com" }],
     liveUrl: "https://boma-living.com",
     githubUrl: null,
-    visual: { layout: "community", accent: "olive" },
+    visual: {
+      layout: "community",
+      accent: "olive",
+      image: "/assets/Projects/boma_1.png",
+    },
     screenshots: [
-      { caption: "Community discovery concept — browsing experience", layout: "cards" },
-      { caption: "Admin dashboard concept — user management", layout: "admin" },
-      { caption: "Member profile concept — matching experience", layout: "split" },
-    ],
-  },
-  {
-    id: 4,
-    slug: "ezquant",
-    title: "EzQuant",
-    subtitle: "Algorithmic Trading Platform",
-    category: "Algorithmic Trading",
-    year: "2023 — 2025",
-    client: "EzQuant",
-    role: "Frontend Developer (React.js)",
-    shortDescription:
-      "An algorithmic trading platform designed to help traders automate trading strategies through broker integrations.",
-    overview: [
-      "EzQuant lets traders turn rules into running strategies. Instead of watching charts all day, a trader configures a strategy once and the platform executes against it through broker integrations.",
-      "I worked on this product for over two years — building and maintaining the React interfaces, shipping features, fixing bugs and improving existing applications.",
-    ],
-    problem:
-      "Automated trading is usually gated behind heavy desktop terminals or scripts that only a developer can operate. Traders needed something usable: visible strategy state, clear execution feedback and broker access without writing code.",
-    solution:
-      "A web platform where strategy configuration, monitoring and broker execution live in one place. Interfaces translate complex trading data into responsive, readable React views, with real-time updates where they matter.",
-    responsibilities: [
-      "Developed React-based trading interfaces.",
-      "Built and maintained product-based algorithmic trading platforms.",
-      "Integrated broker-related functionality.",
-      "Worked on trading strategy interfaces.",
-      "Shipped features, fixed bugs and enhanced existing applications.",
-    ],
-    features: [
       {
-        title: "Broker integrations",
-        description:
-          "Connections including Zerodha, Dhan, Upstox and Angel One for strategy execution.",
+        caption: "BOMA Living — Pod compatibility & shared-ownership landing page",
+        layout: "cards",
+        image: "/assets/Projects/boma_1.png",
+        url: "https://boma-living.com",
+        linkLabel: "boma-living.com",
       },
       {
-        title: "FiveEMA strategy",
-        description: "A supported strategy implementation exposed through the UI.",
+        caption: "Community onboarding — Pod member login & stability metrics",
+        layout: "split",
+        image: "/assets/Projects/boma_2.png",
       },
       {
-        title: "Wait and Trade",
-        description: "A strategy mode built around disciplined entry timing.",
+        caption: "Member dashboard — Readiness score, matching pool & profile",
+        layout: "admin",
+        image: "/assets/Projects/boma_3.png",
+        imageSurface: "light",
       },
       {
-        title: "Chartink-based automation",
-        description:
-          "Strategy automation driven from Chartink alerts, translated into actionable orders.",
+        caption: "Founder vision & mobile Pod discovery preview",
+        layout: "hero",
+        image: "/assets/Projects/boma_4.png",
       },
-    ],
-    technologies: ["React", "Node.js", "Broker APIs", "WebSocket"],
-    challenges: [
-      {
-        title: "Turning dense trading data into readable interfaces",
-        description:
-          "Strategy status, positions, logs and live prices all compete for attention. Splitting the interface into purposeful views — monitoring, configuration and history — kept each screen answerable to one question.",
-      },
-      {
-        title: "Long-lived product maintenance",
-        description:
-          "Working on a live trading product for two years meant changes had to be safe: understanding existing behaviour before touching it, and shipping improvements without breaking workflows traders depended on.",
-      },
-    ],
-    outcomes: [],
-    links: [],
-    liveUrl: null,
-    githubUrl: null,
-    visual: { layout: "terminal", accent: "charcoal" },
-    screenshots: [
-      { caption: "Strategy monitoring concept — terminal view", layout: "terminal" },
-      { caption: "Strategy configuration concept — form driven", layout: "steps" },
-      { caption: "Execution log concept — live activity", layout: "list" },
     ],
   },
   {
@@ -398,11 +352,34 @@ export const projects = [
     links: [],
     liveUrl: null,
     githubUrl: null,
-    visual: { layout: "agency", accent: "sand" },
+    visual: {
+      layout: "agency",
+      accent: "sand",
+      image: "/assets/Projects/kretoss_1.png",
+    },
     screenshots: [
-      { caption: "Company site concept — editorial layout", layout: "hero" },
-      { caption: "Client delivery concept — commerce storefront", layout: "cards" },
-      { caption: "Component workbench concept — reuse across projects", layout: "split" },
+      {
+        caption: "Kretoss Technology — Custom software, ERP & AI automation hero",
+        layout: "hero",
+        image: "/assets/Projects/kretoss_1.png",
+      },
+      {
+        caption: "AI-Powered Vibe Coding workflow — interactive assistant showcase",
+        layout: "split",
+        image: "/assets/Projects/kretoss_2.png",
+        imageSurface: "light",
+      },
+      {
+        caption: "Portfolio showcase — Design & development client builds",
+        layout: "cards",
+        image: "/assets/Projects/kretoss_3.png",
+      },
+      {
+        caption: "ERP & Automation — workflow orchestration & service architecture",
+        layout: "admin",
+        image: "/assets/Projects/kretoss_4.png",
+        imageSurface: "light",
+      },
     ],
   },
   {
@@ -442,10 +419,37 @@ export const projects = [
     links: [],
     liveUrl: null,
     githubUrl: null,
-    visual: { layout: "route", accent: "olive" },
+    visual: {
+      layout: "route",
+      accent: "olive",
+      image: "/assets/Projects/routek9_1.png",
+      imageSurface: "light",
+    },
     screenshots: [
-      { caption: "Route planning concept — map and stops", layout: "route" },
-      { caption: "Dispatch list concept — operational workflow", layout: "list" },
+      {
+        caption: "RouteK9 — Nationwide delivery route marketplace & revenue view",
+        layout: "hero",
+        image: "/assets/Projects/routek9_1.png",
+        imageSurface: "light",
+      },
+      {
+        caption: "Route Planner — Interactive multi-stop map & stop optimization",
+        layout: "route",
+        image: "/assets/Projects/routek9_2.png",
+        imageSurface: "light",
+      },
+      {
+        caption: "Training Library — Self-paced courier business courses",
+        layout: "cards",
+        image: "/assets/Projects/routek9_3.png",
+        imageSurface: "light",
+      },
+      {
+        caption: "Gov Contracts — Verified federal courier contracts directory",
+        layout: "list",
+        image: "/assets/Projects/routek9_4.png",
+        imageSurface: "light",
+      },
     ],
   },
 ];
@@ -454,7 +458,6 @@ export const projectCategories = [
   "All",
   "Web Applications",
   "Crypto & Blockchain",
-  "Algorithmic Trading",
   "SaaS & Platforms",
   "E-commerce",
 ];
@@ -468,7 +471,7 @@ export const getNextProject = (slug) => {
   return projects[(index + 1) % projects.length];
 };
 
-export const featuredProjects = projects.slice(0, 4);
-export const additionalProjects = projects.slice(4);
+export const featuredProjects = projects.slice(0, 3);
+export const additionalProjects = projects.slice(3);
 
 export const VISUAL_NOTE = projectVisualNote;

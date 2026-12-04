@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "../../data/navigation.js";
 import { SITE } from "../../utils/constants.js";
 import { cn } from "../../utils/cn.js";
+import BrandLogo from "./BrandLogo.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Navbar() {
@@ -66,11 +67,7 @@ export default function Navbar() {
           className="group flex items-center gap-3"
           aria-label={`${SITE.name} — home`}
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-[4px] bg-ink text-bg transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
-            <span className="font-display text-[0.8rem] font-bold tracking-tight">
-              {SITE.initials}
-            </span>
-          </span>
+          <BrandLogo />
           <span className="hidden flex-col leading-none sm:flex">
             <span className="font-display text-[0.95rem] font-semibold tracking-tight text-ink">
               {SITE.name}
