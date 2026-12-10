@@ -117,14 +117,17 @@
     width: 10px;
     height: 10px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--dn-bg-alt);
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--dn-line);
     border-radius: 999px;
     border: 2px solid var(--dn-bg-alt);
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--dn-accent);
   }
@@ -160,6 +163,7 @@
     padding-inline: 2rem;
   }
 }
+
 @media (min-width: 1024px) {
   .shell {
     padding-inline: 3.5rem;
@@ -178,10 +182,12 @@
    Keyframes
    ------------------------------------------------------------------ */
 @keyframes dn-float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -191,6 +197,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -201,10 +208,12 @@
     transform: scale(0.9);
     opacity: 0.7;
   }
+
   70% {
     transform: scale(1.6);
     opacity: 0;
   }
+
   100% {
     opacity: 0;
   }
@@ -266,6 +275,7 @@ html.dn-no-anim .dn-reveal,
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -274,4 +284,8 @@ html.dn-no-anim .dn-reveal,
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+#nl-badge-frame {
+  display: none !important;
 }
