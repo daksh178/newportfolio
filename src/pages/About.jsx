@@ -33,6 +33,7 @@ function AnimatedStat({ stat, index }) {
       return undefined;
     }
     const suffix = stat.value.replace(/^[\d.]+/, "");
+    const decimals = (stat.value.match(/\.(\d+)/) || [, ""])[1].length;
     const state = { value: 0 };
     const tween = gsap.to(state, {
       value: numeric,
@@ -40,7 +41,8 @@ function AnimatedStat({ stat, index }) {
       delay: index * 0.1,
       ease: EASE.out,
       onUpdate: () => {
-        node.textContent = `${Math.round(state.value)}${suffix}`;
+        const formatted = decimals > 0 ? state.value.toFixed(decimals) : Math.round(state.value);
+        node.textContent = `${formatted}${suffix}`;
       },
     });
     return () => tween.kill();
@@ -62,7 +64,7 @@ export default function About() {
   useSeo({
     title: "About",
     description:
-      "About Daksh Nandwana — a Frontend Developer from Ahmedabad with 3+ years of experience building React.js and Next.js production applications, trading platforms and digital products.",
+      "About Daksh Nandwana — a Frontend Developer from Ahmedabad with 3.5+ years of experience building React.js and Next.js production applications, trading platforms and digital products.",
   });
 
   return (
@@ -125,7 +127,7 @@ export default function About() {
               >
                 <p>
                   I&apos;m <span className="font-medium text-ink">{SITE.name}</span>, a Frontend
-                  Developer based in {SITE.location}. For the past three years I&apos;ve been
+                  Developer based in {SITE.location}. For the past 3.5+ years I&apos;ve been
                   building and maintaining web applications that are used in production — not
                   prototypes.
                 </p>
@@ -338,8 +340,8 @@ export default function About() {
                 Want the one-page version?
               </h3>
               <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-muted">
-                A plain-text résumé generated from the same data as this site — experience, projects
-                and stack, with no formatting loss.
+                Download my formatted PDF résumé covering work experience, selected projects, and
+                technical stack.
               </p>
             </div>
             <Button onClick={downloadResume} withArrow>

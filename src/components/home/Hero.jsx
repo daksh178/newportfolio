@@ -146,35 +146,6 @@ export default function Hero() {
             <Button to="/contact" variant="secondary">
               Let&apos;s Talk
             </Button>
-            <Button variant="ghost" onClick={downloadResume}>
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Resume
-            </Button>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.6, delay: 0.65 }}
-            className="mt-6 flex items-center gap-4"
-          >
-            {socials.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={item.href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer noopener"
-                  aria-label={item.label}
-                  className="group flex items-center gap-2 text-[0.8rem] text-muted transition-colors hover:text-accent"
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{item.label}</span>
-                </a>
-              );
-            })}
           </motion.div>
         </div>
 
@@ -187,6 +158,46 @@ export default function Hero() {
             className="dn-canvas-wrap relative h-[320px] w-full sm:h-[380px] lg:h-[440px] xl:h-[470px]"
           >
             <SceneLoader />
+          </motion.div>
+
+          {/* modern vertical icon dock for LinkedIn, Email & Resume */}
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.85 }}
+            aria-label="Quick links"
+            className="absolute right-1 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1.5 rounded-full border border-line bg-surface/85 p-1.5 shadow-[0_14px_34px_-18px_rgba(36,37,33,0.35)] backdrop-blur-md sm:right-2"
+          >
+            {socials.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noreferrer noopener"
+                  aria-label={item.label}
+                  className="group relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-accent hover:text-white"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="pointer-events-none absolute right-full mr-2.5 translate-x-1 whitespace-nowrap rounded-full border border-line bg-ink px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bg opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
+                    {item.label}
+                  </span>
+                </a>
+              );
+            })}
+            <span className="mx-1.5 h-px bg-line" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={downloadResume}
+              aria-label="Download Resume"
+              className="group relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-accent hover:text-white"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span className="pointer-events-none absolute right-full mr-2.5 translate-x-1 whitespace-nowrap rounded-full border border-line bg-ink px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bg opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
+                Resume
+              </span>
+            </button>
           </motion.div>
 
           {/* floating meta chips (CSS only, no perf cost) */}

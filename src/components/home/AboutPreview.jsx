@@ -5,7 +5,7 @@ import SectionHeading from "../common/SectionHeading.jsx";
 import Button from "../common/Button.jsx";
 
 const highlights = [
-  "3+ Years Experience",
+  "3.5+ Years Experience",
   "10+ Projects Delivered",
   "React.js & Next.js",
   "Full-Stack Development",
@@ -60,7 +60,7 @@ export default function AboutPreview() {
             >
               <p>
                 I&apos;m a Frontend Developer with{" "}
-                <span className="font-medium text-ink">3+ years of experience</span> building and
+                <span className="font-medium text-ink">3.5+ years of experience</span> building and
                 maintaining production web applications.
               </p>
               <p>

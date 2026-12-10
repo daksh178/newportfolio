@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "./hooks/useTheme.js";
 import { useLenis } from "./hooks/useLenis.js";
@@ -9,7 +9,6 @@ import RootLayout from "./layouts/RootLayout.jsx";
 const Home = lazy(() => import("./pages/Home.jsx"));
 const About = lazy(() => import("./pages/About.jsx"));
 const Projects = lazy(() => import("./pages/Projects.jsx"));
-const ProjectDetails = lazy(() => import("./pages/ProjectDetails.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
@@ -60,14 +59,6 @@ function AnimatedRoutes() {
             }
           />
           <Route
-            path="/projects/:slug"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <ProjectDetails />
-              </Suspense>
-            }
-          />
-          <Route
             path="/contact"
             element={
               <Suspense fallback={<RouteFallback />}>
@@ -96,7 +87,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <ErrorBoundary>
-        <HashRouter>
+        <BrowserRouter>
           <div className="dn-grain relative min-h-screen bg-bg text-ink antialiased">
             <a
               href="#main-content"
@@ -106,7 +97,7 @@ export default function App() {
             </a>
             <AnimatedRoutes />
           </div>
-        </HashRouter>
+        </BrowserRouter>
       </ErrorBoundary>
     </ThemeProvider>
   );

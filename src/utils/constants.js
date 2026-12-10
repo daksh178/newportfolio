@@ -9,7 +9,7 @@ export const SITE = {
   availabilityNote: "Open to interesting projects",
   description:
     "I'm a Frontend Developer specializing in React.js and modern web technologies. I build responsive, scalable web applications, trading platforms and digital products with a strong focus on performance, usability and design.",
-  yearsExperience: "3+",
+  yearsExperience: "3.5+",
   projectsDelivered: "10+",
 };
 
@@ -23,8 +23,6 @@ export const LINKS = {
   liveSite: null,
   sourceRepo: null,
 };
-
-export const CONTACT_FORM_ENDPOINT = null; // e.g. Formspree / API route — wire up when available
 
 export const PROCESS = [
   {
@@ -58,7 +56,7 @@ export const PROCESS = [
 ];
 
 export const STATS = [
-  { value: "3+", label: "Years Experience", suffix: "" },
+  { value: "3.5+", label: "Years Experience", suffix: "" },
   { value: "10+", label: "Projects Delivered", suffix: "" },
   { value: "React", label: "Core Strength", suffix: "" },
   { value: "Full", label: "Stack Capability", suffix: "" },

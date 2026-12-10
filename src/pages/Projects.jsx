@@ -43,7 +43,7 @@ export default function Projects() {
             index="/projects"
             eyebrow="Portfolio"
             title="Projects."
-            description="A collection of platforms and products I have built and maintained — from live trading interfaces to community-driven web applications. Each case study covers the problem, the build and my actual role."
+            description="A collection of platforms and products I have built and maintained — from live trading interfaces to community-driven web applications."
           />
           <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
             <ProjectFilter
