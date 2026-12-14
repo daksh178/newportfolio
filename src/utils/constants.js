@@ -11,6 +11,9 @@ export const SITE = {
     "I'm a Frontend Developer specializing in React.js and modern web technologies. I build responsive, scalable web applications, trading platforms and digital products with a strong focus on performance, usability and design.",
   yearsExperience: "3.5+",
   projectsDelivered: "10+",
+  portfolioNoticeLabel: "Portfolio Disclaimer:",
+  portfolioNotice:
+    "Projects are showcased solely to highlight my professional contributions and technical expertise. All project rights, brands, trademarks, and intellectual property remain with their respective owners. No ownership or official endorsement is claimed.",
 };
 
 export const SOCIALS = {

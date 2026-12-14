@@ -51,7 +51,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
+        "fixed inset-x-0 top-7 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
         scrolled
           ? "border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70"
           : "border-b border-transparent bg-transparent"
@@ -161,7 +161,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-[68px] z-40 bg-bg lg:hidden"
+            className="fixed inset-0 top-[96px] z-40 bg-bg lg:hidden"
           >
             <motion.ul
               initial="hidden"

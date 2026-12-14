@@ -13,7 +13,7 @@ export default function ScrollProgress() {
     <motion.div
       style={{ scaleX }}
       aria-hidden="true"
-      className="fixed inset-x-0 top-[67px] z-50 h-[2px] origin-left bg-accent"
+      className="fixed inset-x-0 top-[95px] z-50 h-[2px] origin-left bg-accent"
     />
   );
 }

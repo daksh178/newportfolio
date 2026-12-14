@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/common/Navbar.jsx";
+import PortfolioNoticeMarquee from "../components/common/PortfolioNoticeMarquee.jsx";
 import Footer from "../components/common/Footer.jsx";
 import ScrollProgress from "../components/common/ScrollProgress.jsx";
 import { ScrollTrigger } from "../utils/animations.js";
@@ -21,9 +22,10 @@ export default function RootLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <PortfolioNoticeMarquee />
       <Navbar />
       <ScrollProgress />
-      <div id="main-content" className="flex-1 pt-[68px]">
+      <div id="main-content" className="flex-1 pt-[96px]">
         <Outlet />
       </div>
       <Footer />

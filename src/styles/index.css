@@ -229,6 +229,14 @@
   animation: dn-marquee 40s linear infinite;
 }
 
+.dn-marquee-notice {
+  animation: dn-marquee 28s linear infinite;
+}
+
+.dn-marquee-notice:hover {
+  animation-play-state: paused;
+}
+
 .dn-pulse-ring::after {
   content: "";
   position: absolute;

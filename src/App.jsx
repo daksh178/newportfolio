@@ -1,82 +1,25 @@
-import { Suspense, lazy } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "./hooks/useTheme.js";
 import { useLenis } from "./hooks/useLenis.js";
 import ErrorBoundary from "./components/common/ErrorBoundary.jsx";
 import RootLayout from "./layouts/RootLayout.jsx";
+import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
+import Projects from "./pages/Projects.jsx";
+import Contact from "./pages/Contact.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-const Home = lazy(() => import("./pages/Home.jsx"));
-const About = lazy(() => import("./pages/About.jsx"));
-const Projects = lazy(() => import("./pages/Projects.jsx"));
-const Contact = lazy(() => import("./pages/Contact.jsx"));
-const NotFound = lazy(() => import("./pages/NotFound.jsx"));
-
-function RouteFallback() {
+function AppRoutes() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center" role="status" aria-live="polite">
-      <div className="flex items-center gap-3">
-        <span className="relative flex h-2 w-2">
-          <span className="dn-pulse-ring absolute inset-0 rounded-full" />
-          <span className="relative h-2 w-2 rounded-full bg-accent" />
-        </span>
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-          Loading
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function AnimatedRoutes() {
-  const location = useLocation();
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route element={<RootLayout />}>
-          <Route
-            path="/"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Home />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/about"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <About />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/projects"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Projects />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Contact />
-              </Suspense>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <NotFound />
-              </Suspense>
-            }
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <Routes>
+      <Route element={<RootLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
@@ -95,7 +38,7 @@ export default function App() {
             >
               Skip to content
             </a>
-            <AnimatedRoutes />
+            <AppRoutes />
           </div>
         </BrowserRouter>
       </ErrorBoundary>
