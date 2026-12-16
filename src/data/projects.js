@@ -8,6 +8,30 @@ const projectVisualNote =
 
 export const projects = [
   {
+    id: 6,
+    slug: "routiva",
+    title: "Routiva",
+    subtitle: "Smart Ride-Sharing Platform",
+    category: "Web Applications",
+    year: null,
+    role: "Frontend Developer",
+    shortDescription:
+      "A smart ride-sharing platform that connects daily commuters across Ahmedabad and Gandhinagar travelling along similar routes, helping them find ride partners and share travel expenses — cutting costs, traffic congestion, and fuel consumption.",
+    technologies: [],
+    links: [
+      {
+        label: "routiva-landingpage.netlify.app",
+        url: "https://routiva-landingpage.netlify.app/",
+      },
+    ],
+    liveUrl: "https://routiva-landingpage.netlify.app/",
+    visual: {
+      layout: "route",
+      accent: "terracotta",
+      image: "/assets/Projects/routiva.png",
+    },
+  },
+  {
     id: 1,
     slug: "palzea",
     title: "Palzea",
@@ -75,7 +99,7 @@ export const projects = [
     },
   },
   {
-    id: 5,
+    id: 4,
     slug: "kretoss-technology",
     title: "Kretoss Technology",
     subtitle: "Company Website and Client Web Development",
@@ -102,7 +126,7 @@ export const projects = [
     },
   },
   {
-    id: 6,
+    id: 5,
     slug: "routek9",
     title: "RouteK9",
     subtitle: "Logistics and Route Planning Platform",
@@ -131,7 +155,7 @@ export const projectCategories = [
   "E-commerce",
 ];
 
-export const featuredProjects = projects.slice(0, 3);
-export const additionalProjects = projects.slice(3);
+export const featuredProjects = projects.slice(0, 4);
+export const additionalProjects = projects.slice(4);
 
 export const VISUAL_NOTE = projectVisualNote;

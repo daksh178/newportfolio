@@ -31,12 +31,7 @@ export default function FeaturedProjects() {
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:gap-8">
           {featuredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              index={index}
-              featured={index === 0}
-            />
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
 
